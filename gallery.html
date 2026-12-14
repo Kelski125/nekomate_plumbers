@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Gallery | Nekomate Plumbers</title>
+  <meta name="description" content="Browse recent plumbing, geyser, solar, waterproofing, drainage, bathroom, and tiling projects completed by Nekomate Plumbers in Harare.">
+  <link rel="canonical" href="https://nekomate-plumbers.vercel.app/gallery.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <header class="gallery-header">
+    <div class="gallery-header-inner">
+      <a class="gallery-logo" href="index.html" aria-label="Nekomate Plumbers home">
+        <img src="assets/logo.png" alt="Nekomate Plumbers" width="1024" height="613">
+      </a>
+      <nav class="gallery-nav" aria-label="Gallery navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#contact">Request service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gallery-main">
+    <div class="gallery-heading">
+      <span>Our recent work</span>
+      <h1>Plumbing projects across Harare.</h1>
+      <p>See examples of the work we do around Harare, from solar geysers and water systems to bathroom fittings, drainage, and roof waterproofing. Each photo includes a short note about the installation or repair shown.</p>
+    </div>
+
+    <div class="gallery-filters" aria-label="Filter gallery">
+      <button class="gallery-filter" type="button" data-filter="all" aria-pressed="true">All work</button>
+      <button class="gallery-filter" type="button" data-filter="hot-water" aria-pressed="false">Solar &amp; geysers</button>
+      <button class="gallery-filter" type="button" data-filter="pipework" aria-pressed="false">Pipes &amp; drainage</button>
+      <button class="gallery-filter" type="button" data-filter="waterproofing" aria-pressed="false">Waterproofing</button>
+      <button class="gallery-filter" type="button" data-filter="bathrooms" aria-pressed="false">Bathrooms &amp; fixtures</button>
+      <button class="gallery-filter" type="button" data-filter="tiling" aria-pressed="false">Tiling &amp; showers</button>
+      <button class="gallery-filter" type="button" data-filter="other" aria-pressed="false">Other installations</button>
+    </div>
+
+    <section class="gallery-grid" id="gallery-grid" aria-label="Completed project photos"></section>
+  </main>
+
+  <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Expanded project photo">
+    <button class="gallery-lightbox-close" type="button" aria-label="Close photo">&times;</button>
+    <img id="gallery-lightbox-image" src="" alt="">
+  </dialog>
+
+  <footer class="gallery-footer">
+    <div class="gallery-footer-inner">
+      <span>© <span id="gallery-year">2026</span> Nekomate Plumbers</span>
+      <a href="tel:+263789099918">24/7: +263 78 909 9918</a>
+    </div>
+  </footer>
+
+  <script src="gallery-data.js"></script>
+  <script>
+    const grid = document.getElementById("gallery-grid");
+    const filters = document.querySelectorAll(".gallery-filter");
+    const lightbox = document.getElementById("gallery-lightbox");
+    const lightboxImage = document.getElementById("gallery-lightbox-image");
+
+    grid.innerHTML = GALLERY_ITEMS.map((item, index) => `
+      <article class="gallery-card" data-category="${item.category}">
+        <button type="button" data-image="${item.src}" data-alt="${item.alt}" aria-label="Expand ${item.title} project photo">
+          <div class="gallery-card-image">
+            <img src="${item.src}" alt="${item.alt}" loading="${index < 6 ? "eager" : "lazy"}" decoding="async">
+          </div>
+          <div class="gallery-card-copy">
+            <h2>${item.title}</h2>
+            <p>${item.description}</p>
+          </div>
+        </button>
+      </article>
+    `).join("");
+
+    filters.forEach((filter) => {
+      filter.addEventListener("click", () => {
+        const category = filter.dataset.filter;
+        filters.forEach((button) => button.setAttribute("aria-pressed", String(button === filter)));
+        document.querySelectorAll(".gallery-card").forEach((card) => {
+          card.hidden = category !== "all" && card.dataset.category !== category;
+        });
+      });
+    });
+
+    grid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-image]");
+      if (!button) return;
+      lightboxImage.src = button.dataset.image;
+      lightboxImage.alt = button.dataset.alt;
+      lightbox.showModal();
+    });
+
+    document.querySelector(".gallery-lightbox-close").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    document.getElementById("gallery-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

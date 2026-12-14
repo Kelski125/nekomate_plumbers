@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nekomate-plumbers.vercel.app/sitemap.xml
