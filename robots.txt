@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nekomate-plumbers.vercel.app/sitemap.xml
+Sitemap: https://nekomateplumbers.vercel.app/sitemap.xml
